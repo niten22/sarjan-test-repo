@@ -10,10 +10,10 @@
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <log4j.version>2.26.1</log4j.version>
-    <commons-text.version>1.15.0</commons-text.version>
-    <commons-io.version>2.22.0</commons-io.version>
-    <snakeyaml.version>2.5</snakeyaml.version>
+    <log4j.version>2.14.1</log4j.version>
+    <commons-text.version>1.9</commons-text.version>
+    <commons-io.version>2.6</commons-io.version>
+    <snakeyaml.version>1.30</snakeyaml.version>
   </properties>
 
   <dependencies>
@@ -42,6 +42,12 @@
       <groupId>com.h2database</groupId>
       <artifactId>h2</artifactId>
       <version>2.3.232</version>
+    </dependency>
+    <!-- AGPL: denied by policy/licences.json -->
+    <dependency>
+      <groupId>com.itextpdf</groupId>
+      <artifactId>itextpdf</artifactId>
+      <version>5.5.13.3</version>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>

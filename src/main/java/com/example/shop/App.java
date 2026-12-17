@@ -32,6 +32,7 @@ public final class App {
         route(server, "/greet", "name", GreetingService::greet);
         route(server, "/ping", "host", NetworkTools::ping);
         route(server, "/token", "value", Tokens::fingerprint);
+        route(server, "/session", "value", Tokens::decodeSession);
         server.start();
         LOG.info("{} listening on port {}", config.getName(), config.getPort());
     }

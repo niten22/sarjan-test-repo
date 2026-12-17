@@ -1,7 +1,6 @@
 package com.example.shop;
 
 import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -23,16 +22,14 @@ final class CustomerRepository {
     }
 
     List<String> findByName(String name) throws SQLException {
-        try (PreparedStatement st = db.prepareStatement("SELECT name FROM customer WHERE name = ?")) {
-            st.setString(1, name);
-            return names(st.executeQuery());
+        try (Statement st = db.createStatement()) {
+            return names(st.executeQuery("SELECT name FROM customer WHERE name = '" + name + "'"));
         }
     }
 
     List<String> findByCity(String city) throws SQLException {
-        try (PreparedStatement st = db.prepareStatement("SELECT name FROM customer WHERE city = ?")) {
-            st.setString(1, city);
-            return names(st.executeQuery());
+        try (Statement st = db.createStatement()) {
+            return names(st.executeQuery("SELECT name FROM customer WHERE city = '" + city + "'"));
         }
     }
 
