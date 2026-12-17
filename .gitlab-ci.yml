@@ -99,6 +99,14 @@ container:
     - trivy image --input image.tar --scanners vuln --format json --output reports/trivy-image.json
   artifacts: *report
 
+container-grype:
+  stage: scan
+  image: { name: "anchore/grype:v0.122.1-debug", entrypoint: [""] }
+  needs: [container-build]
+  script:
+    - /grype docker-archive:image.tar -o json --file reports/grype-image.json
+  artifacts: *report
+
 # Confirms the scanners found what was planted. Fix branches are not checked.
 verify:
   stage: check

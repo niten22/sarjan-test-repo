@@ -67,11 +67,14 @@ function readReports(dir) {
     file: x.path, line: x.start.line, cwe: x.extra.metadata?.cwe })));
   read('trivy-fs.json', trivy);
   read('trivy-image.json', trivy);
-  read('grype.json', (r) => r.matches.forEach((m) => all.push({ type: 'sca',
+  const grype = (r) => r.matches.forEach((m) => all.push({
+    type: ['deb', 'apk', 'rpm'].includes(m.artifact.type) ? 'container' : 'sca',
     // Grype reports GHSA ids. The CVE is in relatedVulnerabilities.
     cve: [m.vulnerability, ...(m.relatedVulnerabilities ?? [])].map((v) => v.id)
       .find((id) => id.startsWith('CVE-')) ?? m.vulnerability.id,
-    package: m.artifact.name, version: m.artifact.version, severity: m.vulnerability.severity })));
+    package: m.artifact.name, version: m.artifact.version, severity: m.vulnerability.severity }));
+  read('grype.json', grype);
+  read('grype-image.json', grype);
   read('gitleaks.json', (r) => r.forEach((s) => all.push({ type: 'secret', file: s.File, line: s.StartLine })));
   read('checkov.json', (r) => [r].flat().forEach((part) => (part.results?.failed_checks ?? []).forEach((c) =>
     all.push({ type: 'iac', rule: c.check_id, file: c.file_path, line: c.file_line_range?.[0] }))));

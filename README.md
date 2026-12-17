@@ -42,4 +42,4 @@ Each finding needs `type`, `score` (higher is worse) and the fields that apply:
 - Trivy reports `CVE-…`; Grype usually reports `GHSA-…`, with the CVE under `relatedVulnerabilities`.
 - Trivy names a package `group:artifact`; Grype uses only `artifact`.
 - The two SQL injections are in one file but are different problems. Do not merge them.
-- The app's libraries appear again in the container scan.
+- The app's libraries appear again in both container scans (Trivy and Grype).
