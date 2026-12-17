@@ -1,22 +1,25 @@
-# Security auditor test repo
+# Security auditor sample repo
 
-A small Java shop service with known, planted security problems. Use it to test a DevSecOps auditor.
+A small Java shop service with known, planted security problems. Add it to a DevSecOps auditor to test scanning, ranking, licence checks, fixes and the release gate.
 
-> **Never deploy the `vulnerable` or `demo` branch.** The secrets are random fakes. They belong to no account.
+> **Never deploy this app.** The secrets are random fakes. They belong to no account.
 
-| Branch | Contains | Correct gate result |
+Correct gate result: **red**.
+
+| Type | Planted problem | Where |
 |---|---|---|
-| `main` | Clean code | Green |
-| `vulnerable` | Every planted problem | Red |
-| `demo` | `main` plus Log4j 2.14.1 only | Red, then green after one upgrade PR |
+| Dependency | Log4Shell (KEV-listed), Text4Shell, SnakeYAML, Commons IO (never called) | `pom.xml` |
+| Code | Two SQL injections | `CustomerRepository.java` |
+| Code | Command injection | `NetworkTools.java` |
+| Code | Unsafe deserialisation, MD5 | `Tokens.java` |
+| Secret | Fake AWS key | `application.properties` |
+| Secret | Fake GitHub token, only in Git history | `config/legacy.properties` |
+| Infrastructure | Public S3 bucket, SSH open to the internet | `infra/terraform/main.tf` |
+| Infrastructure | Privileged container | `infra/k8s/deployment.yaml` |
+| Container | Old base image, runs as root | `Dockerfile` |
+| Licence | iText (AGPL), denied by `policy/licences.json` | `pom.xml` |
 
-`verify/expected.json` is the answer key. `TEST-CASES.md` lists the tests to run.
-
-## Use it
-
-1. Push all branches to a GitLab project. The runner must allow privileged Docker-in-Docker.
-2. Each pipeline saves scanner output in `reports/`. The `verify` job compares it with the answer key.
-3. Set the CI/CD variables `AUDITOR_URL` and `AUDITOR_TOKEN` to send reports to your program. Adjust the path in `send-to-auditor` to match your API.
+`verify/expected.json` is the answer key (use the `vulnerable` profile). `TEST-CASES.md` lists the tests to run.
 
 ## Check your own program
 

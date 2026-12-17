@@ -114,12 +114,8 @@ verify:
   script:
     - node verify/check.mjs --profile "$PROFILE" --reports reports
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-      variables: { PROFILE: clean }
-    - if: $CI_COMMIT_BRANCH == "demo"
-      allow_failure: true     # fails by design after the Log4j fix is merged
-      variables: { PROFILE: demo }
-    - if: $CI_COMMIT_BRANCH == "vulnerable"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      allow_failure: true     # fails by design once planted problems are fixed
       variables: { PROFILE: vulnerable }
 
 # Set AUDITOR_URL and AUDITOR_TOKEN as CI/CD variables to send reports to your program.
