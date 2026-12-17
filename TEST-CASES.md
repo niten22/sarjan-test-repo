@@ -1,0 +1,25 @@
+# Test cases
+
+Fill in Result and Evidence as you test. This can go in your submission documents.
+
+| # | Requirement | Do this | Expected | Result | Evidence |
+|---|---|---|---|---|---|
+| 1 | FR-001 | Push `vulnerable` | SAST, SCA, secret, container and IaC jobs all run | | |
+| 2 | FR-001 | Open the `verify` job | Every planted problem is PASS | | |
+| 3 | FR-002 | Open `reports/sbom.json` | Valid CycloneDX, lists `log4j-core` | | |
+| 4 | FR-003 | Scan `vulnerable` | iText (AGPL) is denied, gate red | | |
+| 5 | FR-004 | Compare raw and unique counts | At least 30% fewer | | |
+| 6 | FR-004 | Look at `CustomerRepository.java` | Two SQL injections, not one | | |
+| 7 | FR-005 | Open your top 10 | All items with `critical: true` in the answer key; a KEV item is first | | |
+| 8 | Reachability | Compare Commons IO with Commons Text | Commons IO is marked not reachable and scores lower | | |
+| 9 | Secrets | Scan `vulnerable` | Finds the AWS key and the token that exists only in Git history | | |
+| 10 | Fix Agent, easy | Fix Log4j on `demo` | PR changes `log4j.version`; tests pass | | |
+| 11 | Fix Agent, hard | Upgrade SnakeYAML to 2.x on `vulnerable` | Version change alone does not compile; agent also edits `ConfigLoader.java` or reports failure | | |
+| 12 | Gate | Merge the PR from test 10 | `demo` turns green | | |
+| 13 | Gate | Scan `main` | Green: no false blocks | | |
+| 14 | Gate | Cancel one scanner job, or send broken JSON | Gate is red, never green | | |
+| 15 | Feeds | Block access to EPSS/KEV | Last saved data is used, with its date shown | | |
+| 16 | AI | Turn off the AI service | Scans, scores and gate still work | | |
+| 17 | Import | Send the same reports twice | No new duplicate findings | | |
+| 18 | Access | Call the API with no login, then as a Developer approving a release | 401, then 403 | | |
+| 19 | Evidence | Export the pack for `demo` after the fix | SBOM, findings, licence report, gate decision and approver | | |

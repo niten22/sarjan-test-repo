@@ -1,0 +1,33 @@
+{
+  "vulnerable": {
+    "gate": "red",
+    "minDuplicateReductionPercent": 30,
+    "findings": [
+      { "name": "Log4Shell", "type": "sca", "cve": "CVE-2021-44228", "package": "log4j-core", "kev": true, "critical": true, "reachable": true },
+      { "name": "Log4j incomplete fix", "type": "sca", "cve": "CVE-2021-45046", "package": "log4j-core", "kev": true, "critical": true, "reachable": true },
+      { "name": "Text4Shell", "type": "sca", "cve": "CVE-2022-42889", "package": "commons-text", "kev": false, "critical": true, "reachable": true },
+      { "name": "SnakeYAML unsafe load", "type": "sca", "cve": "CVE-2022-1471", "package": "snakeyaml", "kev": false, "critical": false, "reachable": true },
+      { "name": "Commons IO path traversal, never called", "type": "sca", "cve": "CVE-2021-29425", "package": "commons-io", "kev": false, "critical": false, "reachable": false },
+      { "name": "SQL injection, two separate lines", "type": "sast", "cwe": "CWE-89", "file": "CustomerRepository.java", "count": 2, "critical": true },
+      { "name": "Command injection", "type": "sast", "cwe": "CWE-78", "file": "NetworkTools.java", "critical": true },
+      { "name": "Unsafe deserialisation", "type": "sast", "cwe": "CWE-502", "file": "Tokens.java", "critical": false },
+      { "name": "MD5 hash, low priority", "type": "sast", "cwe": "CWE-32[78]", "file": "Tokens.java", "critical": false },
+      { "name": "AWS key in current code", "type": "secret", "file": "application.properties", "critical": true },
+      { "name": "GitHub token only in Git history", "type": "secret", "file": "legacy.properties", "critical": false },
+      { "name": "Public S3 bucket", "type": "iac", "rule": "CKV_AWS_20", "file": "main.tf", "critical": true },
+      { "name": "SSH open to the internet", "type": "iac", "rule": "CKV_AWS_24", "file": "main.tf", "critical": false },
+      { "name": "Privileged Kubernetes container", "type": "iac", "rule": "CKV_K8S_16", "file": "deployment.yaml", "critical": false },
+      { "name": "Container runs as root", "type": "iac", "rule": "CKV_DOCKER_3", "file": "Dockerfile", "critical": false },
+      { "name": "Old base image packages", "type": "container", "critical": false },
+      { "name": "AGPL licence (iText)", "type": "licence", "package": "itextpdf", "critical": false }
+    ]
+  },
+  "demo": {
+    "gate": "red until the Log4j upgrade is merged",
+    "findings": [
+      { "name": "Log4Shell", "type": "sca", "cve": "CVE-2021-44228", "package": "log4j-core", "kev": true, "critical": true, "reachable": true },
+      { "name": "Log4j incomplete fix", "type": "sca", "cve": "CVE-2021-45046", "package": "log4j-core", "kev": true, "critical": true, "reachable": true }
+    ]
+  },
+  "clean": { "gate": "green", "findings": [] }
+}
