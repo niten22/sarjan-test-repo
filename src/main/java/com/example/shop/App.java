@@ -33,6 +33,11 @@ public final class App {
         route(server, "/ping", "host", NetworkTools::ping);
         route(server, "/token", "value", Tokens::fingerprint);
         route(server, "/session", "value", Tokens::decodeSession);
+        route(server, "/invoice", "xml", InvoiceParser::total);
+        route(server, "/image", "url", ImageProxy::fetch);
+        route(server, "/download", "file", FileDownloads::read);
+        route(server, "/reset", "user", PasswordReset::newToken);
+        route(server, "/profile", "data", ProfileBinder::bind);
         server.start();
         LOG.info("{} listening on port {}", config.getName(), config.getPort());
     }

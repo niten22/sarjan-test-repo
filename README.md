@@ -19,6 +19,29 @@ Correct gate result: **red**.
 | Container | Old base image, runs as root | `Dockerfile` |
 | Licence | iText (AGPL), denied by `policy/licences.json` | `pom.xml` |
 
+## Round 2 problems
+
+Added after the first fix pull request was merged. None of them repeats a round 1 problem: each one is a new CVE, CWE, Checkov rule, file or licence.
+Answer key: the `round2` profile in `verify/expected.json`. Correct gate result: **red**.
+
+| Type | Planted problem | Where |
+|---|---|---|
+| Dependency | Spring4Shell (KEV-listed) in `spring-beans` 5.3.17, **never called** | `pom.xml` |
+| Dependency | `commons-beanutils` 1.9.4, called with user input | `pom.xml`, `ProfileBinder.java` |
+| Dependency | `mysql-connector-j` 8.0.33, never called | `pom.xml` |
+| Licence | `mysql-connector-j` is GPL-2.0 with FOSS exception: not allowed, not denied, so it needs **review** | `pom.xml` |
+| Code | XML external entities (CWE-611) | `InvoiceParser.java` |
+| Code | Server-side request forgery (CWE-918) | `ImageProxy.java` |
+| Code | Trust-all TLS (CWE-295), never called | `ImageProxy.java` |
+| Code | Path traversal (CWE-22) | `FileDownloads.java` |
+| Code | Predictable reset token (CWE-330) | `PasswordReset.java` |
+| Secret | Hard-coded database password | `ReportDatabase.java` |
+| Secret | Payment API key | `src/main/resources/payment.properties` |
+| Infrastructure | Public, unencrypted database without backups | `infra/terraform/main.tf` |
+| Infrastructure | Debug pod with host PID, host root mount, privilege escalation, `latest` image | `infra/k8s/debug-pod.yaml` |
+
+Semgrep CE may not report the SSRF; a finding a scanner does not report is a scanner limit, not an auditor bug.
+
 `verify/expected.json` is the answer key (use the `vulnerable` profile). `TEST-CASES.md` lists the tests to run.
 
 ## Check your own program

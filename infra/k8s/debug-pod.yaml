@@ -1,0 +1,21 @@
+# Round 2: a debug pod that can reach the node.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: shop-debug
+  namespace: shop
+spec:
+  hostPID: true
+  containers:
+    - name: debug
+      image: busybox:latest
+      command: ["sleep", "3600"]
+      securityContext:
+        allowPrivilegeEscalation: true
+      volumeMounts:
+        - name: host-root
+          mountPath: /host
+  volumes:
+    - name: host-root
+      hostPath:
+        path: /

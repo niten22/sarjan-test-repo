@@ -27,3 +27,17 @@ resource "aws_security_group" "shop" {
     cidr_blocks = ["10.0.0.0/8"]
   }
 }
+
+# Round 2: database reachable from the internet, unencrypted, no backups kept.
+resource "aws_db_instance" "reports" {
+  identifier              = "shop-reports"
+  engine                  = "mysql"
+  instance_class          = "db.t3.micro"
+  allocated_storage       = 20
+  username                = "admin"
+  manage_master_user_password = true
+  publicly_accessible     = true
+  storage_encrypted       = false
+  backup_retention_period = 0
+  skip_final_snapshot     = true
+}

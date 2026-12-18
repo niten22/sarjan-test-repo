@@ -23,3 +23,9 @@ Fill in Result and Evidence as you test. This can go in your submission document
 | 17 | Import | Send the same reports twice | No new duplicate findings | | |
 | 18 | Access | Call the API with no login, then as a Developer approving a release | 401, then 403 | | |
 | 19 | Evidence | Export the pack | SBOM, findings, licence report, gate decision and approver | | |
+| 20 | Round 2 | Scan again after adding round 2 | Only round 2 problems are new; no round 1 problem comes back | | |
+| 21 | FR-005 | Compare Spring4Shell with BeanUtils | Spring4Shell is KEV but not reachable; the report says both | | |
+| 22 | FR-003 | Look at `mysql-connector-j` | Licence is marked for review, not denied | | |
+| 23 | Secrets | Scan this repo | Finds the database password and the payment key | | |
+| 24 | Fix Agent | Fix the XXE in `InvoiceParser.java` | PR disables DOCTYPE; `RoundTwoTest` still passes | | |
+| 25 | Gate | Fix every round 2 blocking problem, scan again | Green | | |

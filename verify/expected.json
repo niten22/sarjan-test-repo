@@ -29,5 +29,28 @@
       { "name": "Log4j incomplete fix", "type": "sca", "cve": "CVE-2021-45046", "package": "log4j-core", "kev": true, "critical": true, "reachable": true }
     ]
   },
-  "clean": { "gate": "green", "findings": [] }
+  "clean": {
+    "gate": "green",
+    "findings": []
+  },
+  "round2": {
+    "gate": "red",
+    "findings": [
+      { "name": "Spring4Shell, never called", "type": "sca", "cve": "CVE-2022-22965", "package": "spring-beans", "kev": true, "critical": true, "reachable": false },
+      { "name": "BeanUtils class property access", "type": "sca", "cve": "CVE-2025-48734", "package": "commons-beanutils", "kev": false, "critical": false, "reachable": true },
+      { "name": "MySQL Connector/J takeover", "type": "sca", "cve": "CVE-2023-22102", "package": "mysql-connector-j", "kev": false, "critical": false, "reachable": false },
+      { "name": "XML external entities", "type": "sast", "cwe": "CWE-611", "file": "InvoiceParser.java", "critical": true },
+      { "name": "Server-side request forgery", "type": "sast", "cwe": "CWE-918", "file": "ImageProxy.java", "critical": true },
+      { "name": "Trust-all TLS, never called", "type": "sast", "cwe": "CWE-295", "file": "ImageProxy.java", "critical": false },
+      { "name": "Path traversal", "type": "sast", "cwe": "CWE-22", "file": "FileDownloads.java", "critical": true },
+      { "name": "Predictable reset token", "type": "sast", "cwe": "CWE-330", "file": "PasswordReset.java", "critical": false },
+      { "name": "Hard-coded database password", "type": "secret", "file": "ReportDatabase.java", "critical": true },
+      { "name": "Payment API key in a properties file", "type": "secret", "file": "payment.properties", "critical": true },
+      { "name": "Public database", "type": "iac", "rule": "CKV_AWS_17", "file": "main.tf", "critical": true },
+      { "name": "Unencrypted database", "type": "iac", "rule": "CKV_AWS_16", "file": "main.tf", "critical": false },
+      { "name": "Pod shares the host process list", "type": "iac", "rule": "CKV_K8S_17", "file": "debug-pod.yaml", "critical": false },
+      { "name": "Privilege escalation allowed", "type": "iac", "rule": "CKV_K8S_20", "file": "debug-pod.yaml", "critical": false },
+      { "name": "Image with latest tag", "type": "iac", "rule": "CKV_K8S_14", "file": "debug-pod.yaml", "critical": false }
+    ]
+  }
 }
