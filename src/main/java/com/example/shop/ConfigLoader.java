@@ -8,6 +8,6 @@ final class ConfigLoader {
     private ConfigLoader() {}
 
     static AppConfig load(InputStream in) {
-        return new Yaml(new Constructor(AppConfig.class)).load(in);
+        return new Yaml(new Constructor(AppConfig.class, new org.yaml.snakeyaml.LoaderOptions())).load(in);
     }
 }
