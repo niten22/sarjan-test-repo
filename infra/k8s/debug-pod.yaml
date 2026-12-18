@@ -5,13 +5,13 @@ metadata:
   name: shop-debug
   namespace: shop
 spec:
-  hostPID: true
+  hostPID: false
   containers:
     - name: debug
       image: busybox:latest
       command: ["sleep", "3600"]
       securityContext:
-        allowPrivilegeEscalation: true
+        allowPrivilegeEscalation: false
       volumeMounts:
         - name: host-root
           mountPath: /host
