@@ -13,13 +13,15 @@ final class Tokens {
     private Tokens() {}
 
     static String fingerprint(String value) throws GeneralSecurityException {
-        MessageDigest digest = MessageDigest.getInstance("MD5");
+        MessageDigest digest = MessageDigest.getInstance("SHA-256");
         return HexFormat.of().formatHex(digest.digest(value.getBytes(StandardCharsets.UTF_8)));
     }
 
     static Object decodeSession(String value) throws IOException, ClassNotFoundException {
         byte[] bytes = Base64.getDecoder().decode(value);
         try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
+            in.setObjectInputFilter(java.io.ObjectInputFilter.Config.createFilter(
+                    "maxdepth=20;maxrefs=10000;maxbytes=1000000;java.lang.*;java.util.*;java.time.*;java.math.*;com.example.shop.**;!*"));
             return in.readObject();
         }
     }

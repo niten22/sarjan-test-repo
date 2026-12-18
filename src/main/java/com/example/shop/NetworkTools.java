@@ -8,7 +8,14 @@ final class NetworkTools {
 
     static String ping(String host) throws IOException {
         Runtime runtime = Runtime.getRuntime();
-        Process process = runtime.exec("ping -c 1 " + host);
+        Process process = runtime.exec(new String[] {"ping", "-c", "1", commandArgument(host)});
         return new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+    }
+
+    private static String commandArgument(String value) {
+        if (value.startsWith("-")) {
+            throw new IllegalArgumentException("The value must not start with a dash");
+        }
+        return value;
     }
 }
