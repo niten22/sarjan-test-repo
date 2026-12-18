@@ -20,6 +20,8 @@ final class Tokens {
     static Object decodeSession(String value) throws IOException, ClassNotFoundException {
         byte[] bytes = Base64.getDecoder().decode(value);
         try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
+            in.setObjectInputFilter(java.io.ObjectInputFilter.Config.createFilter(
+                    "maxdepth=20;maxrefs=10000;maxbytes=1000000;java.lang.*;java.util.*;java.time.*;java.math.*;com.example.shop.**;!*"));
             return in.readObject();
         }
     }
