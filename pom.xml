@@ -59,7 +59,7 @@
     <dependency>
       <groupId>org.apache.activemq</groupId>
       <artifactId>activemq-client</artifactId>
-      <version>5.15.15</version>
+      <version>5.19.8</version>
     </dependency>
     <!-- Round 3 control: LGPL-3.0 OR Apache-2.0. The better licence counts, so this must NOT be a licence problem. -->
     <dependency>
