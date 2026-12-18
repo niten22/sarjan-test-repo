@@ -43,12 +43,6 @@
       <artifactId>h2</artifactId>
       <version>2.3.232</version>
     </dependency>
-    <!-- AGPL: denied by policy/licences.json -->
-    <dependency>
-      <groupId>com.itextpdf</groupId>
-      <artifactId>itextpdf</artifactId>
-      <version>5.5.13.3</version>
-    </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
