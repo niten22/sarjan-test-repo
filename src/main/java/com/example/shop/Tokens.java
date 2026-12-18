@@ -13,7 +13,7 @@ final class Tokens {
     private Tokens() {}
 
     static String fingerprint(String value) throws GeneralSecurityException {
-        MessageDigest digest = MessageDigest.getInstance("MD5");
+        MessageDigest digest = MessageDigest.getInstance("SHA-256");
         return HexFormat.of().formatHex(digest.digest(value.getBytes(StandardCharsets.UTF_8)));
     }
 
