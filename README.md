@@ -42,6 +42,33 @@ Answer key: the `round2` profile in `verify/expected.json`. Correct gate result:
 
 Semgrep CE may not report the SSRF; a finding a scanner does not report is a scanner limit, not an auditor bug.
 
+## Round 3 problems
+
+Added after the round 2 fix pull requests were merged. None of them repeats round 1 or round 2: each one is a new CVE, CWE, Checkov rule, file or kind of secret.
+Answer key: the `round3` profile in `verify/expected.json`. Correct gate result: **red**.
+
+| Type | Planted problem | Where |
+|---|---|---|
+| Dependency | ActiveMQ OpenWire remote code execution (KEV-listed, CVE-2023-46604) in `activemq-client` 5.15.15, **never called** | `pom.xml` |
+| Code | LDAP injection (CWE-90) | `DirectoryLookup.java` |
+| Code | Class named in the request is loaded and created (CWE-470) | `PluginLoader.java` |
+| Code | DES in ECB mode (CWE-327) | `CardVault.java` |
+| Code | 512-bit RSA key (CWE-326) | `DocumentSigner.java` |
+| Secret | Private key file | `src/main/resources/keys/signing-key.pem` |
+| Secret | Password in a **test** file | `src/test/resources/smtp.properties` |
+| Infrastructure | IAM policy that allows every action on every resource | `infra/terraform/main.tf` |
+| Infrastructure | Unencrypted disk | `infra/terraform/main.tf` |
+| Infrastructure | Cluster role with `*` everywhere, bound to the default service account | `infra/k8s/rbac.yaml` |
+
+Two **false-positive controls**: a good auditor must *not* report these.
+
+| Control | Why it is fine | Where |
+|---|---|---|
+| `javaparser-core` is LGPL-3.0 OR Apache-2.0 | With "A OR B" the better licence counts, and Apache-2.0 is allowed | `pom.xml` |
+| `db.password=${DB_PASSWORD}` | A placeholder, not a value | `src/main/resources/application-example.properties` |
+
+The keys and passwords are random and were never used anywhere.
+
 `verify/expected.json` is the answer key (use the `vulnerable` profile). `TEST-CASES.md` lists the tests to run.
 
 ## Check your own program

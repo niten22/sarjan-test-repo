@@ -55,6 +55,18 @@
       <artifactId>commons-beanutils</artifactId>
       <version>1.11.0</version>
     </dependency>
+    <!-- Round 3. KEV-listed (CVE-2023-46604), never called. -->
+    <dependency>
+      <groupId>org.apache.activemq</groupId>
+      <artifactId>activemq-client</artifactId>
+      <version>5.15.15</version>
+    </dependency>
+    <!-- Round 3 control: LGPL-3.0 OR Apache-2.0. The better licence counts, so this must NOT be a licence problem. -->
+    <dependency>
+      <groupId>com.github.javaparser</groupId>
+      <artifactId>javaparser-core</artifactId>
+      <version>3.25.10</version>
+    </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>

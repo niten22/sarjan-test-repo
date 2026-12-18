@@ -13,7 +13,7 @@ const { values: args } = parseArgs({
 });
 const expected = json(join(here, 'expected.json'))[args.profile];
 if (!expected || !args.reports === !args.findings) {
-  console.error('Usage: check.mjs --profile clean|demo|vulnerable (--reports DIR | --findings FILE)');
+  console.error('Usage: check.mjs --profile clean|demo|vulnerable|round2|round3 (--reports DIR | --findings FILE)');
   process.exit(2);
 }
 
@@ -94,7 +94,9 @@ const unique = [...new Map(raw.map((f) => [key(f), f])).values()];
 
 for (const want of expected.findings) {
   const found = unique.filter((f) => matches(want, f)).length;
-  check(found >= (want.count ?? 1), `${want.name} (found ${found})`);
+  // "absent" entries are false-positive controls: they must not be reported.
+  if (want.absent) check(found === 0, `Not reported: ${want.name} (found ${found})`);
+  else check(found >= (want.count ?? 1), `${want.name} (found ${found})`);
 }
 
 if (args.reports) {

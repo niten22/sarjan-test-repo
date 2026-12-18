@@ -41,3 +41,23 @@ resource "aws_db_instance" "reports" {
   backup_retention_period = 0
   skip_final_snapshot     = true
 }
+
+# Round 3: a policy that allows every action on every resource.
+resource "aws_iam_policy" "shop_admin" {
+  name = "shop-admin"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = "*"
+      Resource = "*"
+    }]
+  })
+}
+
+# Round 3: an unencrypted disk for customer uploads.
+resource "aws_ebs_volume" "uploads" {
+  availability_zone = "ap-south-1a"
+  size              = 50
+  encrypted         = false
+}

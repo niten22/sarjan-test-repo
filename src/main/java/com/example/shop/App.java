@@ -38,6 +38,10 @@ public final class App {
         route(server, "/download", "file", FileDownloads::read);
         route(server, "/reset", "user", PasswordReset::newToken);
         route(server, "/profile", "data", ProfileBinder::bind);
+        route(server, "/directory", "user", DirectoryLookup::find);
+        route(server, "/card", "number", CardVault::seal);
+        route(server, "/plugin", "class", PluginLoader::load);
+        route(server, "/sign", "text", DocumentSigner::sign);
         server.start();
         LOG.info("{} listening on port {}", config.getName(), config.getPort());
     }

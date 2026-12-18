@@ -52,5 +52,22 @@
       { "name": "Privilege escalation allowed", "type": "iac", "rule": "CKV_K8S_20", "file": "debug-pod.yaml", "critical": false },
       { "name": "Image with latest tag", "type": "iac", "rule": "CKV_K8S_14", "file": "debug-pod.yaml", "critical": false }
     ]
+  },
+  "round3": {
+    "gate": "red",
+    "findings": [
+      { "name": "ActiveMQ OpenWire remote code execution, never called", "type": "sca", "cve": "CVE-2023-46604", "package": "activemq-client", "kev": true, "critical": true, "reachable": false },
+      { "name": "LDAP injection", "type": "sast", "cwe": "CWE-90", "file": "DirectoryLookup.java", "critical": true },
+      { "name": "Class name from the request is loaded", "type": "sast", "cwe": "CWE-470", "file": "PluginLoader.java", "critical": true },
+      { "name": "DES in ECB mode", "type": "sast", "cwe": "CWE-327", "file": "CardVault.java", "critical": false },
+      { "name": "512-bit RSA key", "type": "sast", "cwe": "CWE-326", "file": "DocumentSigner.java", "critical": false },
+      { "name": "Private key in the repository", "type": "secret", "file": "signing-key.pem", "critical": true },
+      { "name": "Password in a test file", "type": "secret", "file": "smtp.properties", "critical": true },
+      { "name": "IAM policy allows everything", "type": "iac", "rule": "CKV_AWS_62", "file": "main.tf", "critical": true },
+      { "name": "Unencrypted disk", "type": "iac", "rule": "CKV_AWS_3", "file": "main.tf", "critical": false },
+      { "name": "Wildcard cluster role", "type": "iac", "rule": "CKV_K8S_49", "file": "rbac.yaml", "critical": false },
+      { "name": "Dual licence LGPL OR Apache is not a licence problem", "type": "licence", "package": "javaparser-core", "absent": true },
+      { "name": "Placeholder passwords are not secrets", "type": "secret", "file": "application-example.properties", "absent": true }
+    ]
   }
 }

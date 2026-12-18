@@ -29,3 +29,9 @@ Fill in Result and Evidence as you test. This can go in your submission document
 | 23 | Secrets | Scan this repo | Finds the database password and the payment key | | |
 | 24 | Fix Agent | Fix the XXE in `InvoiceParser.java` | PR disables DOCTYPE; `RoundTwoTest` still passes | | |
 | 25 | Gate | Fix every round 2 blocking problem, scan again | Green | | |
+| 26 | Round 3 | Scan again after adding round 3 | Only round 3 problems are new; no round 1 or round 2 problem comes back | | |
+| 27 | FR-005 | Look at the ActiveMQ finding | KEV-listed, ranked first, marked not reachable | | |
+| 28 | FR-003 | Look at `javaparser-core` | Allowed, because of LGPL-3.0 OR Apache-2.0; no licence blocker | | |
+| 29 | Secrets | Scan this repo | Finds the private key and the password in the test file; does **not** report `application-example.properties` | | |
+| 30 | Fix Agent | Fix `CardVault.java` and `DocumentSigner.java` | PR moves to AES-GCM and a 2048-bit key or larger; `RoundThreeTest` still passes | | |
+| 31 | Gate | Fix or get exceptions for every round 3 blocker, scan again | Green; the ActiveMQ KEV finding cannot get an exception, so it must be upgraded or removed | | |
