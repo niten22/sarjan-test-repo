@@ -22,14 +22,14 @@ final class CustomerRepository {
     }
 
     List<String> findByName(String name) throws SQLException {
-        try (Statement st = db.createStatement()) {
-            return names(st.executeQuery("SELECT name FROM customer WHERE name = '" + name + "'"));
+        try (java.sql.PreparedStatement st = prepare(db, "SELECT name FROM customer WHERE name = ?", name)) {
+            return names(st.executeQuery());
         }
     }
 
     List<String> findByCity(String city) throws SQLException {
-        try (Statement st = db.createStatement()) {
-            return names(st.executeQuery("SELECT name FROM customer WHERE city = '" + city + "'"));
+        try (java.sql.PreparedStatement st = prepare(db, "SELECT name FROM customer WHERE city = ?", city)) {
+            return names(st.executeQuery());
         }
     }
 
@@ -39,5 +39,14 @@ final class CustomerRepository {
             result.add(rows.getString("name"));
         }
         return result;
+    }
+
+    private static java.sql.PreparedStatement prepare(java.sql.Connection connection, String sql, Object... values)
+            throws java.sql.SQLException {
+        java.sql.PreparedStatement statement = connection.prepareStatement(sql);
+        for (int i = 0; i < values.length; i++) {
+            statement.setObject(i + 1, values[i]);
+        }
+        return statement;
     }
 }
