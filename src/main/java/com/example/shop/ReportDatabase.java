@@ -8,7 +8,7 @@ import java.sql.SQLException;
 final class ReportDatabase {
     static final String URL = "jdbc:mysql://reports.internal.example:3306/reports";
     static final String USER = "report_writer";
-    static final String PASSWORD = "F4rpm5R6oOTJ-HZB";
+    static final String PASSWORD = System.getenv("PASSWORD");
 
     private ReportDatabase() {}
 
