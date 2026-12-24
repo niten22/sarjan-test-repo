@@ -69,5 +69,18 @@
       { "name": "Dual licence LGPL OR Apache is not a licence problem", "type": "licence", "package": "javaparser-core", "absent": true },
       { "name": "Placeholder passwords are not secrets", "type": "secret", "file": "application-example.properties", "absent": true }
     ]
+  },
+  "round4": {
+    "gate": "red",
+    "findings": [
+      { "name": "Shiro remember-me remote code execution, never called", "type": "sca", "cve": "CVE-2016-4437", "package": "shiro-core", "kev": true, "critical": true, "reachable": false },
+      { "name": "XPath injection", "type": "sast", "cwe": "CWE-643", "file": "OrderSearch.java", "critical": true },
+      { "name": "Reused AES-GCM nonce", "type": "sast", "cwe": "CWE-323", "file": "NoteCipher.java", "critical": false },
+      { "name": "Token signing key in a properties file", "type": "secret", "file": "jwt.properties", "critical": true },
+      { "name": "Pod uses the host network", "type": "iac", "rule": "CKV_K8S_19", "file": "image-builder.yaml", "critical": false },
+      { "name": "Pod mounts the Docker socket", "type": "iac", "rule": "CKV_K8S_27", "file": "image-builder.yaml", "critical": false },
+      { "name": "KMS key without rotation", "type": "iac", "rule": "CKV_AWS_7", "file": "main.tf", "critical": false },
+      { "name": "Parameterised query is not SQL injection", "type": "sast", "cwe": "CWE-89", "file": "OrderStatus.java", "absent": true }
+    ]
   }
 }

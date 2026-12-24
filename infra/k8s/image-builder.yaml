@@ -1,0 +1,20 @@
+# Round 4: a build pod that controls the node's Docker daemon and network.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: shop-image-builder
+  namespace: shop
+spec:
+  hostNetwork: true
+  containers:
+    - name: builder
+      image: registry.example.com/shop-builder:1.0.0
+      securityContext:
+        allowPrivilegeEscalation: false
+      volumeMounts:
+        - name: docker-socket
+          mountPath: /var/run/docker.sock
+  volumes:
+    - name: docker-socket
+      hostPath:
+        path: /var/run/docker.sock

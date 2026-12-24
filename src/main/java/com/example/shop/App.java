@@ -25,6 +25,7 @@ public final class App {
         Connection db = DriverManager.getConnection("jdbc:h2:mem:shop;DB_CLOSE_DELAY=-1");
         CustomerRepository customers = new CustomerRepository(db);
         customers.createSchema();
+        OrderStatus.createSchema(db);
 
         HttpServer server = HttpServer.create(new InetSocketAddress(config.getPort()), 0);
         route(server, "/customers", "name", customers::findByName);
@@ -42,6 +43,9 @@ public final class App {
         route(server, "/card", "number", CardVault::seal);
         route(server, "/plugin", "class", PluginLoader::load);
         route(server, "/sign", "text", DocumentSigner::sign);
+        route(server, "/order", "customer", OrderSearch::find);
+        route(server, "/note", "text", NoteCipher::seal);
+        route(server, "/order-status", "id", id -> OrderStatus.find(db, id));
         server.start();
         LOG.info("{} listening on port {}", config.getName(), config.getPort());
     }

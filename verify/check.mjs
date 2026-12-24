@@ -13,7 +13,7 @@ const { values: args } = parseArgs({
 });
 const expected = json(join(here, 'expected.json'))[args.profile];
 if (!expected || !args.reports === !args.findings) {
-  console.error('Usage: check.mjs --profile clean|demo|vulnerable|round2|round3 (--reports DIR | --findings FILE)');
+  console.error('Usage: check.mjs --profile clean|demo|vulnerable|round2|round3|round4 (--reports DIR | --findings FILE)');
   process.exit(2);
 }
 

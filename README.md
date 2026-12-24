@@ -69,6 +69,22 @@ Two **false-positive controls**: a good auditor must *not* report these.
 
 The keys and passwords are random and were never used anywhere.
 
+## Round 4 problems
+
+Added after the round 3 fix pull request was merged. None of them repeats an earlier round.
+Answer key: the `round4` profile in `verify/expected.json`. Correct gate result: **red**.
+
+| Type | Planted problem | Where |
+|---|---|---|
+| Dependency | Shiro remember-me remote code execution (KEV-listed, CVE-2016-4437) in `shiro-core` 1.2.4, **never called** | `pom.xml` |
+| Code | XPath injection (CWE-643) | `OrderSearch.java` |
+| Code | The same AES-GCM nonce for every message (CWE-323) | `NoteCipher.java` |
+| Secret | Key that signs login tokens | `src/main/resources/jwt.properties` |
+| Infrastructure | Build pod with host network and the Docker socket | `infra/k8s/image-builder.yaml` |
+| Infrastructure | KMS key without rotation | `infra/terraform/main.tf` |
+
+One **false-positive control**: `OrderStatus.java` uses a parameterised query, so a good auditor must *not* report SQL injection there.
+
 `verify/expected.json` is the answer key (use the `vulnerable` profile). `TEST-CASES.md` lists the tests to run.
 
 ## Check your own program

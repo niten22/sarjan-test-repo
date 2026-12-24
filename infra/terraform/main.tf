@@ -61,3 +61,9 @@ resource "aws_ebs_volume" "uploads" {
   size              = 50
   encrypted         = false
 }
+
+# Round 4: an encryption key that is never rotated.
+resource "aws_kms_key" "orders" {
+  description         = "Encrypts shop orders"
+  enable_key_rotation = false
+}

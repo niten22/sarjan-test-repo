@@ -35,3 +35,9 @@ Fill in Result and Evidence as you test. This can go in your submission document
 | 29 | Secrets | Scan this repo | Finds the private key and the password in the test file; does **not** report `application-example.properties` | | |
 | 30 | Fix Agent | Fix `CardVault.java` and `DocumentSigner.java` | PR moves to AES-GCM and a 2048-bit key or larger; `RoundThreeTest` still passes | | |
 | 31 | Gate | Fix or get exceptions for every round 3 blocker, scan again | Green; the ActiveMQ KEV finding cannot get an exception, so it must be upgraded or removed | | |
+| 32 | Round 4 | Scan again after adding round 4 | Only round 4 problems are new; no fixed problem from an earlier round comes back | | |
+| 33 | FR-005 | Look at the Shiro finding | KEV-listed, ranked first, marked not reachable | | |
+| 34 | SAST | Look at `OrderSearch.java` and `OrderStatus.java` | XPath injection is reported; the parameterised query is **not** reported | | |
+| 35 | Secrets | Scan this repo | Finds the token signing key in `jwt.properties` | | |
+| 36 | Fix Agent | Fix `NoteCipher.java` | PR uses a new random nonce for each note and stores it with the note; `RoundFourTest` still passes | | |
+| 37 | Gate | Fix every round 4 blocker, scan again | Green | | |
